@@ -539,7 +539,10 @@ Divider.craft = {
 
 // Simple Signature Block Component
 export const SignatureBlock: UserComponent<BaseComponentProps> = ({ 
-  label = "Signature:"
+  label = "Signature:",
+  name = "",
+  showDate = true,
+  lineWidth = "250"
 }) => {
   const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
@@ -555,9 +558,18 @@ export const SignatureBlock: UserComponent<BaseComponentProps> = ({
           <PenTool className="w-3 h-3" />
         </Button>
       </div>
-      <div className="space-y-4">
-        <p className="text-sm text-slate-600">{label}</p>
-        <div className="border-b border-slate-400 w-64 h-8"></div>
+      <div className={`grid ${showDate ? 'grid-cols-2' : 'grid-cols-1'} gap-8`}>
+        <div>
+          <div className="border-b border-slate-400 h-8 mb-2" style={{ width: `${lineWidth}px` }}></div>
+          <p className="text-sm text-slate-600">{label}</p>
+          {name && <p className="text-sm font-medium text-slate-800">{name}</p>}
+        </div>
+        {showDate && (
+          <div>
+            <div className="border-b border-slate-400 h-8 mb-2" style={{ width: `${lineWidth}px` }}></div>
+            <p className="text-sm text-slate-600">Date</p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -566,6 +578,58 @@ export const SignatureBlock: UserComponent<BaseComponentProps> = ({
 SignatureBlock.craft = {
   displayName: "Signature Block",
   props: {
-    label: "Signature:"
+    label: "Signature:",
+    name: "",
+    showDate: true,
+    lineWidth: "250"
+  },
+  related: {
+    settings: SignatureSettings,
   },
 };
+
+function SignatureSettings() {
+  const { actions: { setProp }, props } = useNode((node) => ({
+    props: node.data.props
+  }));
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label>Signature Label</Label>
+        <Input 
+          value={props.label} 
+          onChange={(e) => setProp((props: any) => props.label = e.target.value)}
+          placeholder="Signature:" 
+        />
+      </div>
+      <div>
+        <Label>Name (optional)</Label>
+        <Input 
+          value={props.name} 
+          onChange={(e) => setProp((props: any) => props.name = e.target.value)}
+          placeholder="Enter name to appear below signature line" 
+        />
+      </div>
+      <div>
+        <Label>Line Width (px)</Label>
+        <Input 
+          type="number"
+          value={props.lineWidth}
+          onChange={(e) => setProp((props: any) => props.lineWidth = e.target.value)}
+          min="100"
+          max="400"
+        />
+      </div>
+      <div className="flex items-center space-x-2">
+        <input
+          type="checkbox"
+          checked={props.showDate}
+          onChange={(e) => setProp((props: any) => props.showDate = e.target.checked)}
+          className="rounded"
+        />
+        <Label>Show Date Field</Label>
+      </div>
+    </div>
+  );
+}
