@@ -164,7 +164,7 @@ export default function InvoiceBuilder() {
             <div className="flex-1 overflow-auto p-8">
               <div className="max-w-2xl mx-auto" style={{ transform: `scale(${zoomLevel / 100})` }}>
                 <Frame>
-                  <InvoiceCanvas />
+                  <Element is={InvoiceCanvas} canvas />
                 </Frame>
               </div>
             </div>

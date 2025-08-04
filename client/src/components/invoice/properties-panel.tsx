@@ -150,12 +150,6 @@ export function PropertiesPanel() {
             {/* Actions */}
             <div className="border-t border-slate-200 pt-4">
               <div className="flex space-x-2">
-                <Button className="flex-1">
-                  Apply Changes
-                </Button>
-                <Button variant="outline" size="icon">
-                  <RotateCcw className="w-4 h-4" />
-                </Button>
                 {selected.isDeletable && (
                   <Button 
                     variant="outline" 

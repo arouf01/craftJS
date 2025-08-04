@@ -23,10 +23,11 @@ export function PreviewModal({ open, onClose }: PreviewModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl w-full max-h-screen overflow-auto">
+      <DialogContent className="max-w-4xl w-full max-h-screen overflow-auto" aria-describedby="invoice-preview-description">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle>Invoice Preview</DialogTitle>
+            <p id="invoice-preview-description" className="sr-only">Preview your invoice before printing or downloading</p>
             <div className="flex items-center space-x-3">
               <Button variant="outline" size="sm" onClick={handlePrint}>
                 <Printer className="w-4 h-4 mr-1" />

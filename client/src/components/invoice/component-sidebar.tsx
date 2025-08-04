@@ -147,10 +147,9 @@ export function ComponentSidebar() {
                   <div
                     key={componentIndex}
                     ref={(ref: HTMLDivElement) =>
-                      connectors.create(ref, <Element is={component.component} canvas />)
+                      connectors.create(ref, <Element is={component.component} />)
                     }
-                    className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors component-hover"
-                    draggable
+                    className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors component-hover drag-handle"
                   >
                     <div className="flex items-center space-x-2">
                       <Icon className="w-4 h-4 text-slate-400" />

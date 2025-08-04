@@ -11,8 +11,14 @@ interface BaseComponentProps {
 }
 
 // Company Info Component
-export const CompanyInfo: UserComponent<BaseComponentProps> = ({ children }) => {
-  const { connectors: { connect, drag }, selected, actions: { setProp } } = useNode((state) => ({
+export const CompanyInfo: UserComponent<BaseComponentProps> = ({ 
+  companyName = "ACME Corporation",
+  address1 = "123 Business Ave, Suite 100",
+  address2 = "New York, NY 10001",
+  phone = "(555) 123-4567",
+  email = "hello@acmecorp.com"
+}) => {
+  const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
   }));
 
@@ -28,12 +34,12 @@ export const CompanyInfo: UserComponent<BaseComponentProps> = ({ children }) => 
       </div>
       <div className="flex justify-between items-start">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">ACME Corporation</h1>
+          <h1 className="text-2xl font-bold text-slate-800 mb-2">{companyName}</h1>
           <div className="text-sm text-slate-600">
-            <p>123 Business Ave, Suite 100</p>
-            <p>New York, NY 10001</p>
-            <p>Phone: (555) 123-4567</p>
-            <p>Email: hello@acmecorp.com</p>
+            <p>{address1}</p>
+            <p>{address2}</p>
+            <p>Phone: {phone}</p>
+            <p>Email: {email}</p>
           </div>
         </div>
       </div>
@@ -51,28 +57,52 @@ CompanyInfo.craft = {
     email: "hello@acmecorp.com",
   },
   related: {
-    settings: () => (
-      <div className="space-y-4">
-        <div>
-          <Label>Company Name</Label>
-          <Input placeholder="Company Name" />
-        </div>
-        <div>
-          <Label>Address Line 1</Label>
-          <Input placeholder="Address" />
-        </div>
-        <div>
-          <Label>Phone</Label>
-          <Input placeholder="Phone" />
-        </div>
-        <div>
-          <Label>Email</Label>
-          <Input placeholder="Email" />
-        </div>
-      </div>
-    ),
+    settings: CompanyInfoSettings,
   },
 };
+
+function CompanyInfoSettings() {
+  const { actions: { setProp }, props } = useNode((node) => ({
+    props: node.data.props
+  }));
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label>Company Name</Label>
+        <Input 
+          value={props.companyName} 
+          onChange={(e) => setProp((props: any) => props.companyName = e.target.value)}
+          placeholder="Company Name" 
+        />
+      </div>
+      <div>
+        <Label>Address Line 1</Label>
+        <Input 
+          value={props.address1}
+          onChange={(e) => setProp((props: any) => props.address1 = e.target.value)}
+          placeholder="Address" 
+        />
+      </div>
+      <div>
+        <Label>Phone</Label>
+        <Input 
+          value={props.phone}
+          onChange={(e) => setProp((props: any) => props.phone = e.target.value)}
+          placeholder="Phone" 
+        />
+      </div>
+      <div>
+        <Label>Email</Label>
+        <Input 
+          value={props.email}
+          onChange={(e) => setProp((props: any) => props.email = e.target.value)}
+          placeholder="Email" 
+        />
+      </div>
+    </div>
+  );
+}
 
 // Invoice Title Component
 export const InvoiceTitle: UserComponent<BaseComponentProps> = () => {
