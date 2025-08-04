@@ -1,8 +1,8 @@
-# Invoice Builder Application
+# Page Builder Application
 
 ## Overview
 
-This is a React-based invoice builder application that allows users to create, customize, and export professional invoices using a drag-and-drop visual editor. The application features a component-based architecture with Craft.js for the visual builder, shadcn/ui components for the interface, and a Node.js/Express backend with PostgreSQL database support.
+This is a React-based page builder application that allows users to create documents using generic components with a drag-and-drop visual editor. The application features a component-based architecture with Craft.js for the visual builder, shadcn/ui components for the interface, and a Node.js/Express backend with PostgreSQL database support. The app uses simple, reusable components (Header, Paragraph, Image, Link) instead of complex invoice-specific components.
 
 ## User Preferences
 
@@ -34,15 +34,15 @@ Preferred communication style: Simple, everyday language.
   - `invoices`: Individual invoice instances with data and customizations
 
 ### Component System
-- **Invoice Components**: Modular components (CompanyInfo, InvoiceTitle, BillTo, ItemsTable, etc.)
+- **Generic Components**: Simple, reusable components (Header, Paragraph, Image, Link)
 - **Craft.js Integration**: Each component implements UserComponent interface for drag-and-drop functionality
-- **Properties Panel**: Dynamic property editing based on selected component
-- **Template System**: Pre-built invoice templates with customizable styling
+- **Properties Panel**: Real-time property editing with immediate visual updates
+- **Template System**: Flexible document templates with customizable styling
 
 ### Export Functionality
 - **PDF Generation**: Browser-based PDF export using print functionality
-- **Preview System**: Modal-based invoice preview before export
-- **Print Support**: Optimized print styles for professional invoice output
+- **Preview System**: Modal-based document preview before export
+- **Print Support**: Optimized print styles for professional document output
 
 ### Development Tools
 - **Build System**: Vite for fast development and optimized production builds

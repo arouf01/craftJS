@@ -1,5 +1,5 @@
 import { useNode, Element } from "@craftjs/core";
-import { CompanyInfo, InvoiceTitle, BillTo, ItemsTable, TotalsSection, NotesSection } from "./craft-components";
+import { Header, Paragraph } from "./craft-components";
 
 export const InvoiceCanvas = ({ children }: { children?: React.ReactNode }) => {
   const { connectors: { connect, drag } } = useNode();
@@ -9,13 +9,9 @@ export const InvoiceCanvas = ({ children }: { children?: React.ReactNode }) => {
       ref={(ref: HTMLDivElement) => connect(drag(ref))}
       className="bg-white shadow-lg rounded-lg min-h-screen p-8 relative drop-zone"
     >
-      {/* Default Invoice Layout */}
-      <Element id="companyInfo" is={CompanyInfo} />
-      <Element id="invoiceTitle" is={InvoiceTitle} />
-      <Element id="billTo" is={BillTo} />
-      <Element id="itemsTable" is={ItemsTable} />
-      <Element id="totalsSection" is={TotalsSection} />
-      <Element id="notesSection" is={NotesSection} />
+      {/* Default Document Layout */}
+      <Element id="defaultHeader" is={Header} text="Document Title" level="h1" />
+      <Element id="defaultParagraph" is={Paragraph} text="Start building your document by dragging components from the sidebar." />
       {children}
     </div>
   );

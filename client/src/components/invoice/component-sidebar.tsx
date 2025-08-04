@@ -2,15 +2,12 @@ import { useState } from "react";
 import { useEditor } from "@craftjs/core";
 import { Element } from "@craftjs/core";
 import { Input } from "@/components/ui/input";
-import { Search, Building, Heading, User, Calendar, Table, Calculator, StickyNote, Type, Minus, PenTool } from "lucide-react";
+import { Search, Type, Image as ImageIcon, Link as LinkIcon, Heading, StickyNote, Minus, PenTool } from "lucide-react";
 import { 
-  CompanyInfo, 
-  InvoiceTitle, 
-  BillTo, 
-  InvoiceDetails, 
-  ItemsTable, 
-  TotalsSection, 
-  NotesSection,
+  Header,
+  Paragraph,
+  ImageComponent,
+  LinkComponent,
   TextBlock,
   Divider,
   SignatureBlock 
@@ -18,74 +15,40 @@ import {
 
 const componentGroups = [
   {
-    title: "Header Elements",
+    title: "Basic Elements",
     components: [
       {
-        name: "Company Logo",
-        description: "Upload your business logo",
-        icon: Building,
-        component: CompanyInfo,
-      },
-      {
-        name: "Company Info",
-        description: "Name, address, contact details",
-        icon: Building,
-        component: CompanyInfo,
-      },
-      {
-        name: "Invoice Title",
-        description: "Invoice heading and number",
+        name: "Header",
+        description: "Heading text with different sizes",
         icon: Heading,
-        component: InvoiceTitle,
+        component: Header,
+      },
+      {
+        name: "Paragraph",
+        description: "Text content with formatting",
+        icon: Type,
+        component: Paragraph,
+      },
+      {
+        name: "Image",
+        description: "Add images to your document",
+        icon: ImageIcon,
+        component: ImageComponent,
+      },
+      {
+        name: "Link",
+        description: "Clickable links to websites",
+        icon: LinkIcon,
+        component: LinkComponent,
       },
     ],
   },
   {
-    title: "Client Information",
-    components: [
-      {
-        name: "Bill To",
-        description: "Client name and address",
-        icon: User,
-        component: BillTo,
-      },
-      {
-        name: "Invoice Details",
-        description: "Date, due date, terms",
-        icon: Calendar,
-        component: InvoiceDetails,
-      },
-    ],
-  },
-  {
-    title: "Invoice Content",
-    components: [
-      {
-        name: "Items Table",
-        description: "Line items with quantities",
-        icon: Table,
-        component: ItemsTable,
-      },
-      {
-        name: "Totals Section",
-        description: "Subtotal, tax, total amounts",
-        icon: Calculator,
-        component: TotalsSection,
-      },
-      {
-        name: "Notes & Terms",
-        description: "Payment terms, notes",
-        icon: StickyNote,
-        component: NotesSection,
-      },
-    ],
-  },
-  {
-    title: "Custom Elements",
+    title: "Layout Elements",
     components: [
       {
         name: "Text Block",
-        description: "Custom text content",
+        description: "Simple text content",
         icon: Type,
         component: TextBlock,
       },

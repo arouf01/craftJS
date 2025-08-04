@@ -9,13 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Receipt, Save, Eye, Download, Menu } from "lucide-react";
 import { 
-  CompanyInfo, 
-  InvoiceTitle, 
-  BillTo, 
-  InvoiceDetails, 
-  ItemsTable, 
-  TotalsSection, 
-  NotesSection,
+  Header,
+  Paragraph,
+  ImageComponent,
+  LinkComponent,
   TextBlock,
   Divider,
   SignatureBlock 
@@ -59,7 +56,7 @@ export default function InvoiceBuilder() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <Receipt className="w-4 h-4 text-primary-foreground" />
             </div>
-            <h1 className="text-xl font-semibold text-slate-800">InvoiceBuilder Pro</h1>
+            <h1 className="text-xl font-semibold text-slate-800">Page Builder Pro</h1>
           </div>
           
           <Button
@@ -107,13 +104,10 @@ export default function InvoiceBuilder() {
 
       <Editor 
         resolver={{
-          CompanyInfo,
-          InvoiceTitle,
-          BillTo,
-          InvoiceDetails,
-          ItemsTable,
-          TotalsSection,
-          NotesSection,
+          Header,
+          Paragraph,
+          ImageComponent,
+          LinkComponent,
           TextBlock,
           Divider,
           SignatureBlock,

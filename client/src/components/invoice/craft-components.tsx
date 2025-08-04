@@ -3,65 +3,69 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Building, Heading, User, Calendar, Table, Calculator, StickyNote, Type, Minus, PenTool } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Type, Image as ImageIcon, Link as LinkIcon, Heading, Minus, Table, PenTool } from "lucide-react";
 
 interface BaseComponentProps {
   children?: React.ReactNode;
   [key: string]: any;
 }
 
-// Company Info Component
-export const CompanyInfo: UserComponent<BaseComponentProps> = ({ 
-  companyName = "ACME Corporation",
-  address1 = "123 Business Ave, Suite 100",
-  address2 = "New York, NY 10001",
-  phone = "(555) 123-4567",
-  email = "hello@acmecorp.com"
+// Header Component
+export const Header: UserComponent<BaseComponentProps> = ({ 
+  text = "Heading Text",
+  level = "h1",
+  align = "left",
+  color = "#1e293b"
 }) => {
   const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
   }));
 
+  const HeadingTag = level as keyof JSX.IntrinsicElements;
+  const sizeClasses = {
+    h1: "text-4xl font-bold",
+    h2: "text-3xl font-bold", 
+    h3: "text-2xl font-semibold",
+    h4: "text-xl font-semibold",
+    h5: "text-lg font-medium",
+    h6: "text-base font-medium"
+  };
+
   return (
     <div
       ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`border-b border-slate-200 pb-6 mb-6 relative group ${selected ? 'selected-component' : ''}`}
+      className={`mb-4 relative group ${selected ? 'selected-component' : ''}`}
     >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
         <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <Building className="w-3 h-3" />
+          <Heading className="w-3 h-3" />
         </Button>
       </div>
-      <div className="flex justify-between items-start">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 mb-2">{companyName}</h1>
-          <div className="text-sm text-slate-600">
-            <p>{address1}</p>
-            <p>{address2}</p>
-            <p>Phone: {phone}</p>
-            <p>Email: {email}</p>
-          </div>
-        </div>
-      </div>
+      <HeadingTag 
+        className={`${sizeClasses[level]} text-${align}`}
+        style={{ color }}
+      >
+        {text}
+      </HeadingTag>
     </div>
   );
 };
 
-CompanyInfo.craft = {
-  displayName: "Company Info",
+Header.craft = {
+  displayName: "Header",
   props: {
-    companyName: "ACME Corporation",
-    address1: "123 Business Ave, Suite 100",
-    address2: "New York, NY 10001",
-    phone: "(555) 123-4567",
-    email: "hello@acmecorp.com",
+    text: "Heading Text",
+    level: "h1",
+    align: "left",
+    color: "#1e293b"
   },
   related: {
-    settings: CompanyInfoSettings,
+    settings: HeaderSettings,
   },
 };
 
-function CompanyInfoSettings() {
+function HeaderSettings() {
   const { actions: { setProp }, props } = useNode((node) => ({
     props: node.data.props
   }));
@@ -69,288 +73,71 @@ function CompanyInfoSettings() {
   return (
     <div className="space-y-4">
       <div>
-        <Label>Company Name</Label>
+        <Label>Text</Label>
         <Input 
-          value={props.companyName} 
-          onChange={(e) => setProp((props: any) => props.companyName = e.target.value)}
-          placeholder="Company Name" 
+          value={props.text} 
+          onChange={(e) => setProp((props: any) => props.text = e.target.value)}
+          placeholder="Header text" 
         />
       </div>
       <div>
-        <Label>Address Line 1</Label>
-        <Input 
-          value={props.address1}
-          onChange={(e) => setProp((props: any) => props.address1 = e.target.value)}
-          placeholder="Address" 
-        />
+        <Label>Heading Level</Label>
+        <Select value={props.level} onValueChange={(value) => setProp((props: any) => props.level = value)}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="h1">H1 - Largest</SelectItem>
+            <SelectItem value="h2">H2 - Large</SelectItem>
+            <SelectItem value="h3">H3 - Medium</SelectItem>
+            <SelectItem value="h4">H4 - Small</SelectItem>
+            <SelectItem value="h5">H5 - Smaller</SelectItem>
+            <SelectItem value="h6">H6 - Smallest</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       <div>
-        <Label>Phone</Label>
-        <Input 
-          value={props.phone}
-          onChange={(e) => setProp((props: any) => props.phone = e.target.value)}
-          placeholder="Phone" 
-        />
+        <Label>Alignment</Label>
+        <Select value={props.align} onValueChange={(value) => setProp((props: any) => props.align = value)}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="left">Left</SelectItem>
+            <SelectItem value="center">Center</SelectItem>
+            <SelectItem value="right">Right</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       <div>
-        <Label>Email</Label>
-        <Input 
-          value={props.email}
-          onChange={(e) => setProp((props: any) => props.email = e.target.value)}
-          placeholder="Email" 
-        />
+        <Label>Color</Label>
+        <div className="flex space-x-2">
+          <input
+            type="color"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="w-12 h-9 border border-slate-300 rounded cursor-pointer"
+          />
+          <Input
+            type="text"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="flex-1"
+          />
+        </div>
       </div>
     </div>
   );
 }
 
-// Invoice Title Component
-export const InvoiceTitle: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`text-right mb-6 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <Heading className="w-3 h-3" />
-        </Button>
-      </div>
-      <h2 className="text-3xl font-bold text-primary mb-2">INVOICE</h2>
-      <div className="text-sm text-slate-600">
-        <p><span className="font-medium">Invoice #:</span> INV-2024-001</p>
-        <p><span className="font-medium">Date:</span> March 15, 2024</p>
-        <p><span className="font-medium">Due Date:</span> April 15, 2024</p>
-      </div>
-    </div>
-  );
-};
-
-InvoiceTitle.craft = {
-  displayName: "Invoice Title",
-  props: {
-    invoiceNumber: "INV-2024-001",
-    date: "March 15, 2024",
-    dueDate: "April 15, 2024",
-  },
-};
-
-// Bill To Component
-export const BillTo: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`mb-8 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <User className="w-3 h-3" />
-        </Button>
-      </div>
-      <h3 className="text-sm font-semibold text-slate-800 mb-2">BILL TO:</h3>
-      <div className="text-sm text-slate-700">
-        <p className="font-medium">John Smith</p>
-        <p>Smith & Associates</p>
-        <p>456 Client Street</p>
-        <p>Los Angeles, CA 90210</p>
-        <p>john@smithassociates.com</p>
-      </div>
-    </div>
-  );
-};
-
-BillTo.craft = {
-  displayName: "Bill To",
-  props: {
-    clientName: "John Smith",
-    company: "Smith & Associates",
-    address: "456 Client Street",
-    city: "Los Angeles, CA 90210",
-    email: "john@smithassociates.com",
-  },
-};
-
-// Invoice Details Component
-export const InvoiceDetails: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`mb-8 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <Calendar className="w-3 h-3" />
-        </Button>
-      </div>
-      <div className="grid grid-cols-2 gap-4 text-sm">
-        <div>
-          <span className="font-medium">Payment Terms:</span> Net 30
-        </div>
-        <div>
-          <span className="font-medium">Project:</span> Website Development
-        </div>
-      </div>
-    </div>
-  );
-};
-
-InvoiceDetails.craft = {
-  displayName: "Invoice Details",
-  props: {
-    paymentTerms: "Net 30",
-    project: "Website Development",
-  },
-};
-
-// Items Table Component
-export const ItemsTable: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`mb-8 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <Table className="w-3 h-3" />
-        </Button>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full border border-slate-300">
-          <thead>
-            <tr className="bg-slate-100">
-              <th className="border border-slate-300 px-4 py-2 text-left text-sm font-semibold text-slate-800">Description</th>
-              <th className="border border-slate-300 px-4 py-2 text-right text-sm font-semibold text-slate-800">Qty</th>
-              <th className="border border-slate-300 px-4 py-2 text-right text-sm font-semibold text-slate-800">Rate</th>
-              <th className="border border-slate-300 px-4 py-2 text-right text-sm font-semibold text-slate-800">Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700">Web Development Services</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">40</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">$150.00</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">$6,000.00</td>
-            </tr>
-            <tr>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700">UI/UX Design</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">20</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">$120.00</td>
-              <td className="border border-slate-300 px-4 py-3 text-sm text-slate-700 text-right">$2,400.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-};
-
-ItemsTable.craft = {
-  displayName: "Items Table",
-  props: {
-    items: [
-      { description: "Web Development Services", quantity: 40, rate: 150, amount: 6000 },
-      { description: "UI/UX Design", quantity: 20, rate: 120, amount: 2400 },
-    ],
-  },
-};
-
-// Totals Section Component
-export const TotalsSection: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`flex justify-end mb-8 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <Calculator className="w-3 h-3" />
-        </Button>
-      </div>
-      <div className="w-64">
-        <div className="border border-slate-300">
-          <div className="flex justify-between px-4 py-2 border-b border-slate-300">
-            <span className="text-sm text-slate-700">Subtotal:</span>
-            <span className="text-sm text-slate-700">$8,400.00</span>
-          </div>
-          <div className="flex justify-between px-4 py-2 border-b border-slate-300">
-            <span className="text-sm text-slate-700">Tax (8.5%):</span>
-            <span className="text-sm text-slate-700">$714.00</span>
-          </div>
-          <div className="flex justify-between px-4 py-3 bg-slate-100 font-semibold">
-            <span className="text-slate-800">Total:</span>
-            <span className="text-slate-800">$9,114.00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-TotalsSection.craft = {
-  displayName: "Totals Section",
-  props: {
-    subtotal: 8400,
-    taxRate: 8.5,
-    taxAmount: 714,
-    total: 9114,
-  },
-};
-
-// Notes Section Component
-export const NotesSection: UserComponent<BaseComponentProps> = () => {
-  const { connectors: { connect, drag }, selected } = useNode((state) => ({
-    selected: state.events.selected,
-  }));
-
-  return (
-    <div
-      ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`border-t border-slate-200 pt-6 relative group ${selected ? 'selected-component' : ''}`}
-    >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Button size="sm" variant="default" className="w-6 h-6 p-0">
-          <StickyNote className="w-3 h-3" />
-        </Button>
-      </div>
-      <h3 className="text-sm font-semibold text-slate-800 mb-2">PAYMENT TERMS</h3>
-      <div className="text-sm text-slate-600">
-        <p>Payment is due within 30 days of invoice date. Late payments may be subject to a 1.5% monthly service charge.</p>
-        <p className="mt-2">Thank you for your business!</p>
-      </div>
-    </div>
-  );
-};
-
-NotesSection.craft = {
-  displayName: "Notes & Terms",
-  props: {
-    title: "PAYMENT TERMS",
-    content: "Payment is due within 30 days of invoice date. Late payments may be subject to a 1.5% monthly service charge.\n\nThank you for your business!",
-  },
-};
-
-// Text Block Component
-export const TextBlock: UserComponent<BaseComponentProps> = () => {
+// Paragraph Component
+export const Paragraph: UserComponent<BaseComponentProps> = ({ 
+  text = "This is a paragraph of text. You can edit this content in the properties panel.",
+  fontSize = "16",
+  color = "#374151",
+  align = "left",
+  lineHeight = "1.6"
+}) => {
   const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
   }));
@@ -360,12 +147,358 @@ export const TextBlock: UserComponent<BaseComponentProps> = () => {
       ref={(ref: HTMLDivElement) => connect(drag(ref))}
       className={`mb-4 relative group ${selected ? 'selected-component' : ''}`}
     >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
         <Button size="sm" variant="default" className="w-6 h-6 p-0">
           <Type className="w-3 h-3" />
         </Button>
       </div>
-      <p className="text-sm text-slate-700">Custom text content goes here.</p>
+      <p 
+        className={`text-${align}`}
+        style={{ 
+          color, 
+          fontSize: `${fontSize}px`, 
+          lineHeight: lineHeight 
+        }}
+      >
+        {text}
+      </p>
+    </div>
+  );
+};
+
+Paragraph.craft = {
+  displayName: "Paragraph",
+  props: {
+    text: "This is a paragraph of text. You can edit this content in the properties panel.",
+    fontSize: "16",
+    color: "#374151",
+    align: "left",
+    lineHeight: "1.6"
+  },
+  related: {
+    settings: ParagraphSettings,
+  },
+};
+
+function ParagraphSettings() {
+  const { actions: { setProp }, props } = useNode((node) => ({
+    props: node.data.props
+  }));
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label>Text Content</Label>
+        <Textarea 
+          value={props.text} 
+          onChange={(e) => setProp((props: any) => props.text = e.target.value)}
+          placeholder="Enter your text content" 
+          rows={4}
+        />
+      </div>
+      <div>
+        <Label>Font Size (px)</Label>
+        <Input 
+          type="number"
+          value={props.fontSize}
+          onChange={(e) => setProp((props: any) => props.fontSize = e.target.value)}
+          min="8"
+          max="72"
+        />
+      </div>
+      <div>
+        <Label>Text Color</Label>
+        <div className="flex space-x-2">
+          <input
+            type="color"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="w-12 h-9 border border-slate-300 rounded cursor-pointer"
+          />
+          <Input
+            type="text"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="flex-1"
+          />
+        </div>
+      </div>
+      <div>
+        <Label>Alignment</Label>
+        <Select value={props.align} onValueChange={(value) => setProp((props: any) => props.align = value)}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="left">Left</SelectItem>
+            <SelectItem value="center">Center</SelectItem>
+            <SelectItem value="right">Right</SelectItem>
+            <SelectItem value="justify">Justify</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div>
+        <Label>Line Height</Label>
+        <Input 
+          type="number"
+          value={props.lineHeight}
+          onChange={(e) => setProp((props: any) => props.lineHeight = e.target.value)}
+          min="1"
+          max="3"
+          step="0.1"
+        />
+      </div>
+    </div>
+  );
+}
+
+// Image Component
+export const ImageComponent: UserComponent<BaseComponentProps> = ({ 
+  src = "https://via.placeholder.com/400x200?text=Image+Placeholder",
+  alt = "Image",
+  width = "400",
+  height = "200",
+  borderRadius = "0"
+}) => {
+  const { connectors: { connect, drag }, selected } = useNode((state) => ({
+    selected: state.events.selected,
+  }));
+
+  return (
+    <div
+      ref={(ref: HTMLDivElement) => connect(drag(ref))}
+      className={`mb-4 relative group ${selected ? 'selected-component' : ''}`}
+    >
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <Button size="sm" variant="default" className="w-6 h-6 p-0">
+          <ImageIcon className="w-3 h-3" />
+        </Button>
+      </div>
+      <img 
+        src={src} 
+        alt={alt}
+        style={{ 
+          width: `${width}px`, 
+          height: `${height}px`,
+          borderRadius: `${borderRadius}px`,
+          objectFit: 'cover'
+        }}
+        className="max-w-full h-auto"
+      />
+    </div>
+  );
+};
+
+ImageComponent.craft = {
+  displayName: "Image",
+  props: {
+    src: "https://via.placeholder.com/400x200?text=Image+Placeholder",
+    alt: "Image",
+    width: "400",
+    height: "200",
+    borderRadius: "0"
+  },
+  related: {
+    settings: ImageSettings,
+  },
+};
+
+function ImageSettings() {
+  const { actions: { setProp }, props } = useNode((node) => ({
+    props: node.data.props
+  }));
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label>Image URL</Label>
+        <Input 
+          value={props.src} 
+          onChange={(e) => setProp((props: any) => props.src = e.target.value)}
+          placeholder="https://example.com/image.jpg" 
+        />
+      </div>
+      <div>
+        <Label>Alt Text</Label>
+        <Input 
+          value={props.alt}
+          onChange={(e) => setProp((props: any) => props.alt = e.target.value)}
+          placeholder="Describe the image"
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <Label>Width (px)</Label>
+          <Input 
+            type="number"
+            value={props.width}
+            onChange={(e) => setProp((props: any) => props.width = e.target.value)}
+            min="50"
+            max="1200"
+          />
+        </div>
+        <div>
+          <Label>Height (px)</Label>
+          <Input 
+            type="number"
+            value={props.height}
+            onChange={(e) => setProp((props: any) => props.height = e.target.value)}
+            min="50"
+            max="800"
+          />
+        </div>
+      </div>
+      <div>
+        <Label>Border Radius (px)</Label>
+        <Input 
+          type="number"
+          value={props.borderRadius}
+          onChange={(e) => setProp((props: any) => props.borderRadius = e.target.value)}
+          min="0"
+          max="50"
+        />
+      </div>
+    </div>
+  );
+}
+
+// Link Component
+export const LinkComponent: UserComponent<BaseComponentProps> = ({ 
+  text = "Click here",
+  href = "https://example.com",
+  target = "_blank",
+  color = "#2563eb",
+  underline = true
+}) => {
+  const { connectors: { connect, drag }, selected } = useNode((state) => ({
+    selected: state.events.selected,
+  }));
+
+  return (
+    <div
+      ref={(ref: HTMLDivElement) => connect(drag(ref))}
+      className={`mb-4 relative group inline-block ${selected ? 'selected-component' : ''}`}
+    >
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <Button size="sm" variant="default" className="w-6 h-6 p-0">
+          <LinkIcon className="w-3 h-3" />
+        </Button>
+      </div>
+      <a 
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        style={{ 
+          color,
+          textDecoration: underline ? 'underline' : 'none'
+        }}
+        className="hover:opacity-80 transition-opacity"
+      >
+        {text}
+      </a>
+    </div>
+  );
+};
+
+LinkComponent.craft = {
+  displayName: "Link",
+  props: {
+    text: "Click here",
+    href: "https://example.com",
+    target: "_blank",
+    color: "#2563eb",
+    underline: true
+  },
+  related: {
+    settings: LinkSettings,
+  },
+};
+
+function LinkSettings() {
+  const { actions: { setProp }, props } = useNode((node) => ({
+    props: node.data.props
+  }));
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label>Link Text</Label>
+        <Input 
+          value={props.text} 
+          onChange={(e) => setProp((props: any) => props.text = e.target.value)}
+          placeholder="Click here" 
+        />
+      </div>
+      <div>
+        <Label>URL</Label>
+        <Input 
+          value={props.href}
+          onChange={(e) => setProp((props: any) => props.href = e.target.value)}
+          placeholder="https://example.com"
+        />
+      </div>
+      <div>
+        <Label>Target</Label>
+        <Select value={props.target} onValueChange={(value) => setProp((props: any) => props.target = value)}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="_blank">New Tab</SelectItem>
+            <SelectItem value="_self">Same Tab</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div>
+        <Label>Link Color</Label>
+        <div className="flex space-x-2">
+          <input
+            type="color"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="w-12 h-9 border border-slate-300 rounded cursor-pointer"
+          />
+          <Input
+            type="text"
+            value={props.color}
+            onChange={(e) => setProp((props: any) => props.color = e.target.value)}
+            className="flex-1"
+          />
+        </div>
+      </div>
+      <div className="flex items-center space-x-2">
+        <input
+          type="checkbox"
+          checked={props.underline}
+          onChange={(e) => setProp((props: any) => props.underline = e.target.checked)}
+          className="rounded"
+        />
+        <Label>Show Underline</Label>
+      </div>
+    </div>
+  );
+}
+
+// Simple Text Block Component
+export const TextBlock: UserComponent<BaseComponentProps> = ({ 
+  text = "Text content",
+  fontSize = "14"
+}) => {
+  const { connectors: { connect, drag }, selected } = useNode((state) => ({
+    selected: state.events.selected,
+  }));
+
+  return (
+    <div
+      ref={(ref: HTMLDivElement) => connect(drag(ref))}
+      className={`mb-4 relative group ${selected ? 'selected-component' : ''}`}
+    >
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+        <Button size="sm" variant="default" className="w-6 h-6 p-0">
+          <Type className="w-3 h-3" />
+        </Button>
+      </div>
+      <p style={{ fontSize: `${fontSize}px` }}>{text}</p>
     </div>
   );
 };
@@ -373,11 +506,12 @@ export const TextBlock: UserComponent<BaseComponentProps> = () => {
 TextBlock.craft = {
   displayName: "Text Block",
   props: {
-    content: "Custom text content goes here.",
+    text: "Text content",
+    fontSize: "14"
   },
 };
 
-// Divider Component
+// Simple Divider Component
 export const Divider: UserComponent<BaseComponentProps> = () => {
   const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
@@ -386,9 +520,9 @@ export const Divider: UserComponent<BaseComponentProps> = () => {
   return (
     <div
       ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`my-4 relative group ${selected ? 'selected-component' : ''}`}
+      className={`my-6 relative group ${selected ? 'selected-component' : ''}`}
     >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
         <Button size="sm" variant="default" className="w-6 h-6 p-0">
           <Minus className="w-3 h-3" />
         </Button>
@@ -403,8 +537,10 @@ Divider.craft = {
   props: {},
 };
 
-// Signature Block Component
-export const SignatureBlock: UserComponent<BaseComponentProps> = () => {
+// Simple Signature Block Component
+export const SignatureBlock: UserComponent<BaseComponentProps> = ({ 
+  label = "Signature:"
+}) => {
   const { connectors: { connect, drag }, selected } = useNode((state) => ({
     selected: state.events.selected,
   }));
@@ -412,22 +548,16 @@ export const SignatureBlock: UserComponent<BaseComponentProps> = () => {
   return (
     <div
       ref={(ref: HTMLDivElement) => connect(drag(ref))}
-      className={`mt-8 relative group ${selected ? 'selected-component' : ''}`}
+      className={`mt-12 relative group ${selected ? 'selected-component' : ''}`}
     >
-      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
         <Button size="sm" variant="default" className="w-6 h-6 p-0">
           <PenTool className="w-3 h-3" />
         </Button>
       </div>
-      <div className="grid grid-cols-2 gap-8">
-        <div>
-          <div className="border-b border-slate-300 mb-2 h-12"></div>
-          <p className="text-sm text-slate-600">Authorized Signature</p>
-        </div>
-        <div>
-          <div className="border-b border-slate-300 mb-2 h-12"></div>
-          <p className="text-sm text-slate-600">Date</p>
-        </div>
+      <div className="space-y-4">
+        <p className="text-sm text-slate-600">{label}</p>
+        <div className="border-b border-slate-400 w-64 h-8"></div>
       </div>
     </div>
   );
@@ -435,5 +565,7 @@ export const SignatureBlock: UserComponent<BaseComponentProps> = () => {
 
 SignatureBlock.craft = {
   displayName: "Signature Block",
-  props: {},
+  props: {
+    label: "Signature:"
+  },
 };
